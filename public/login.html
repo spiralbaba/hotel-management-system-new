@@ -1,33 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Management System - Login</title>
+
+    <title>Aapka Apna Hotel | Login</title>
+
     <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
 
-    <h1>Aapka apna Hotel</h1>
+<body class="login-page">
 
-    <form id="loginForm">
+    <main class="login-container">
 
-        <label for="username">Username:</label>
-        <input type="text" id="username" required>
+        <!-- LEFT: HOTEL BRANDING PANEL -->
 
-        <br><br>
+        <section class="login-brand-panel">
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" required>
+            <div class="brand-content">
 
-        <br><br>
+                <div class="brand-logo">
+                    <span class="brand-logo-icon">✦</span>
+                    <span>AAPKA APNA HOTEL</span>
+                </div>
 
-        <button type="submit">Login</button>
+                <div class="brand-message">
 
-    </form>
+                    <p class="brand-eyebrow">HOTEL MANAGEMENT SYSTEM</p>
 
-    <p id="message"></p>
-    
-<script src="login.js"></script>
+                    <h1>
+                        Welcome to<br>
+                        <span>Better Hospitality.</span>
+                    </h1>
+
+                    <p class="brand-description">
+                        Manage your hotel operations with ease.
+                        A smarter way to manage rooms, guests,
+                        employees and everyday activities.
+                    </p>
+
+                    <div class="brand-divider"></div>
+
+                    <p class="brand-tagline">
+                        Your hotel. Your people. One platform.
+                    </p>
+
+                </div>
+
+                <div class="brand-footer">
+                    <span>© 2026 Aapka Apna Hotel</span>
+                    <span>Hospitality Management</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT: LOGIN PANEL -->
+
+        <section class="login-form-panel">
+
+            <div class="login-card">
+
+                <div class="login-heading">
+
+                    <div class="login-mobile-logo">
+                        <span>✦</span>
+                        AAPKA APNA HOTEL
+                    </div>
+
+                    <p class="login-welcome">WELCOME BACK</p>
+
+                    <h2>Sign in to your account</h2>
+
+                    <p class="login-subtitle">
+                        Enter your credentials to access the dashboard.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+                    <div class="login-field">
+
+                        <label for="username">Username</label>
+
+                        <div class="login-input-wrapper">
+
+                            <span class="login-input-icon">♙</span>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="login-field">
+
+                        <label for="password">Password</label>
+
+                        <div class="login-input-wrapper">
+
+                            <span class="login-input-icon">♙</span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="message" class="login-message" role="alert"></p>
+
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="login-submit-button"
+                    >
+                        <span id="loginButtonText">Sign In</span>
+                        <span class="login-button-arrow">→</span>
+                    </button>
+
+                </form>
+
+
+                <div class="login-security-note">
+                    <span>♧</span>
+                    Secure access to your hotel management system
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/login.js"></script>
+
 </body>
 </html>
