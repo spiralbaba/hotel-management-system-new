@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <div id="navigation"></div>
+
+    <main class="main-content">
+
+        <div id="topbar"></div>
+
+        <div class="page-content employees-page">
+
+            <section class="employees-page-heading">
+                <div>
+                    <h2>Employee Management</h2>
+                    <p>Manage employee information and their login accounts.</p>
+                </div>
+
+                <button type="button" id="addEmployeeButton">
+                    Add Employee
+                </button>
+            </section>
+
+            <div id="pageMessage" class="employee-page-message"></div>
+
+            <!-- ADD EMPLOYEE FORM -->
+
+            <section id="addEmployeeForm" class="employee-form-panel" hidden>
+
+                <div class="employee-section-heading">
+                    <div>
+                        <h3>Add New Employee</h3>
+                        <p>Enter the employee's personal and job details.</p>
+                    </div>
+                </div>
+
+                <form id="employeeForm">
+
+                    <div class="employee-form-grid">
+
+                        <div class="employee-form-group">
+                            <label for="employeeName">Full Name</label>
+                            <input type="text" id="employeeName"
+                                   maxlength="100" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="employeeAge">Age</label>
+                            <input type="number" id="employeeAge"
+                                   min="1" max="120" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="employeeGender">Gender</label>
+                            <input type="text" id="employeeGender"
+                                   maxlength="20" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="employeeJob">Job Title</label>
+                            <input type="text" id="employeeJob"
+                                   maxlength="50" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="employeeSalary">Salary</label>
+                            <input type="number" id="employeeSalary"
+                                   min="0" max="99999999.99"
+                                   step="0.01" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="employeePhone">Phone</label>
+                            <input type="tel" id="employeePhone"
+                                   maxlength="20" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="employeeEmail">Email</label>
+                            <input type="email" id="employeeEmail"
+                                   maxlength="100">
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="employeeAadhar">Aadhaar Number</label>
+                            <input type="text" id="employeeAadhar"
+                                   maxlength="20">
+                        </div>
+
+                    </div>
+
+                    <div class="employee-account-option">
+                        <label>
+                            <input type="checkbox" id="createLoginAccount">
+                            Create a login account for this employee
+                        </label>
+                    </div>
+
+                    <div id="newAccountFields"
+                         class="employee-account-fields" hidden>
+
+                        <h4>Login Account Details</h4>
+
+                        <div class="employee-form-grid">
+
+                            <div class="employee-form-group">
+                                <label for="newUsername">Username</label>
+                                <input type="text" id="newUsername"
+                                       minlength="3" maxlength="50">
+                            </div>
+
+                            <div class="employee-form-group">
+                                <label for="newPassword">Password</label>
+                                <input type="password" id="newPassword"
+                                       minlength="8" maxlength="72">
+                            </div>
+
+                            <div class="employee-form-group">
+                                <label for="newRole">Account Role</label>
+                                <select id="newRole">
+                                    <option value="STAFF">STAFF</option>
+                                    <option value="ADMIN">ADMIN</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div id="addEmployeeMessage"
+                         class="employee-form-message"></div>
+
+                    <div class="employee-form-actions">
+                        <button type="submit" id="saveEmployeeButton">
+                            Save Employee
+                        </button>
+
+                        <button type="button" id="cancelAddEmployee"
+                                class="secondary-button">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- EMPLOYEE LIST -->
+
+            <section class="employee-list-section">
+
+                <div class="employee-section-heading">
+                    <div>
+                        <h3>Employee List</h3>
+                        <p>View and manage all registered employees.</p>
+                    </div>
+
+                    <span id="employeeCount" class="employee-count">
+                        0 Employees
+                    </span>
+                </div>
+
+                <div class="employee-filter-panel">
+
+                    <div class="employee-form-group">
+                        <label for="employeeSearch">Search Employees</label>
+                        <input type="search" id="employeeSearch"
+                               placeholder="Search by name, job, phone or email">
+                    </div>
+
+                    <button type="button" id="resetEmployeeSearch"
+                            class="secondary-button">
+                        Reset
+                    </button>
+
+                </div>
+
+                <div class="employees-table-container">
+
+                    <table class="employees-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Job</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Salary</th>
+                                <th>Login Account</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Account Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeesTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="employeeListMessage"
+                     class="employee-form-message"></div>
+
+            </section>
+
+
+            <!-- EDIT EMPLOYEE FORM -->
+
+            <section id="editEmployeeForm"
+                     class="employee-form-panel" hidden>
+
+                <div class="employee-section-heading">
+                    <div>
+                        <h3>Edit Employee Details</h3>
+                        <p>Update the selected employee's information.</p>
+                    </div>
+                </div>
+
+                <form id="updateEmployeeForm">
+
+                    <input type="hidden" id="editEmployeeId">
+
+                    <div class="employee-form-grid">
+
+                        <div class="employee-form-group">
+                            <label for="editEmployeeName">Full Name</label>
+                            <input type="text" id="editEmployeeName"
+                                   maxlength="100" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="editEmployeeAge">Age</label>
+                            <input type="number" id="editEmployeeAge"
+                                   min="1" max="120" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="editEmployeeGender">Gender</label>
+                            <input type="text" id="editEmployeeGender"
+                                   maxlength="20" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="editEmployeeJob">Job Title</label>
+                            <input type="text" id="editEmployeeJob"
+                                   maxlength="50" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="editEmployeeSalary">Salary</label>
+                            <input type="number" id="editEmployeeSalary"
+                                   min="0" max="99999999.99"
+                                   step="0.01" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="editEmployeePhone">Phone</label>
+                            <input type="tel" id="editEmployeePhone"
+                                   maxlength="20" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="editEmployeeEmail">Email</label>
+                            <input type="email" id="editEmployeeEmail"
+                                   maxlength="100">
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="editEmployeeAadhar">Aadhaar Number</label>
+                            <input type="text" id="editEmployeeAadhar"
+                                   maxlength="20">
+                        </div>
+
+                    </div>
+
+                    <div id="editEmployeeMessage"
+                         class="employee-form-message"></div>
+
+                    <div class="employee-form-actions">
+                        <button type="submit" id="updateEmployeeButton">
+                            Update Employee
+                        </button>
+
+                        <button type="button" id="cancelEditEmployee"
+                                class="secondary-button">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- LOGIN ACCOUNT MANAGEMENT -->
+
+            <section id="accountForm"
+                     class="employee-form-panel" hidden>
+
+                <div class="employee-section-heading">
+                    <div>
+                        <h3>Login Account Management</h3>
+                        <p>Manage the selected employee's system access.</p>
+                    </div>
+                </div>
+
+                <form id="updateAccountForm">
+
+                    <input type="hidden" id="accountEmployeeId">
+
+                    <div class="employee-account-employee">
+                        <span>Employee</span>
+                        <strong id="accountEmployeeName">-</strong>
+                    </div>
+
+                    <div class="employee-form-grid">
+
+                        <div class="employee-form-group">
+                            <label for="accountUsername">Username</label>
+                            <input type="text" id="accountUsername"
+                                   minlength="3" maxlength="50" required>
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="accountPassword">New Password</label>
+                            <input type="password" id="accountPassword"
+                                   minlength="8" maxlength="72"
+                                   placeholder="Leave blank to keep current password">
+                        </div>
+
+                        <div class="employee-form-group">
+                            <label for="accountRole">Account Role</label>
+                            <select id="accountRole">
+                                <option value="STAFF">STAFF</option>
+                                <option value="ADMIN">ADMIN</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div id="accountMessage"
+                         class="employee-form-message"></div>
+
+                    <div class="employee-form-actions">
+
+                        <button type="submit" id="saveAccountButton">
+                            Save Account
+                        </button>
+
+                        <button type="button" id="toggleAccountStatus"
+                                class="secondary-button">
+                            Deactivate Account
+                        </button>
+
+                        <button type="button" id="deleteAccountButton"
+                                class="danger-button">
+                            Delete Login Account
+                        </button>
+
+                        <button type="button" id="cancelAccountForm"
+                                class="secondary-button">
+                            Close
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="/nav.js"></script>
+    <script src="/topbar.js"></script>
+    <script src="/employees.js"></script>
+
+</body>
+</html>

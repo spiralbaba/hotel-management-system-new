@@ -1,0 +1,21 @@
+1. Database structure       ✅ DONE
+        ↓
+2. Node.js project          ← NEXT
+        ↓
+3. Express server
+        ↓
+4. MySQL connection
+        ↓
+5. Backend API
+        ↓
+6. Frontend
+        ↓
+7. Connect frontend ↔ API
+        ↓
+8. Test complete application
+        ↓
+9. GitHub
+        ↓
+10. Render deployment
+        ↓
+11. Dockerize

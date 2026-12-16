@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pickup / Drop Management</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <div id="navigation"></div>
+
+    <main class="main-content">
+
+        <div id="topbar"></div>
+
+        <section class="page-content pickup-page">
+
+            <!-- CREATE JOURNEY -->
+
+            <section class="pickup-form-panel">
+
+                <div class="pickup-section-heading">
+                    <div>
+                        <h2>Create New Journey</h2>
+                        <p>Assign a driver for a hotel customer or standalone guest.</p>
+                    </div>
+                </div>
+
+                <div class="pickup-form-grid">
+
+                    <div class="pickup-form-group">
+                        <label for="customerType">Customer Type</label>
+                        <select id="customerType">
+                            <option value="HOTEL">Existing Hotel Customer</option>
+                            <option value="GUEST">Standalone Guest</option>
+                        </select>
+                    </div>
+
+                    <div class="pickup-form-group">
+                        <label for="serviceType">Service Type</label>
+                        <select id="serviceType">
+                            <option value="PICKUP">Pickup</option>
+                            <option value="DROP">Drop</option>
+                        </select>
+                    </div>
+
+                    <div id="hotelCustomerSection"
+                         class="pickup-form-group pickup-full-width">
+
+                        <label for="customerSelect">Select Hotel Customer</label>
+                        <select id="customerSelect">
+                            <option value="">Select Customer</option>
+                        </select>
+
+                    </div>
+
+                    <div id="guestSection"
+                         class="pickup-guest-fields pickup-full-width"
+                         style="display: none;">
+
+                        <div class="pickup-form-group">
+                            <label for="guestName">Guest Name</label>
+                            <input
+                                type="text"
+                                id="guestName"
+                                maxlength="100"
+                                placeholder="Enter guest name">
+                        </div>
+
+                        <div class="pickup-form-group">
+                            <label for="guestPhone">Guest Phone</label>
+                            <input
+                                type="text"
+                                id="guestPhone"
+                                maxlength="20"
+                                placeholder="Enter guest phone number">
+                        </div>
+
+                    </div>
+
+                    <div class="pickup-form-group">
+                        <label for="pickupLocation">Pickup Location</label>
+                        <input
+                            type="text"
+                            id="pickupLocation"
+                            maxlength="200"
+                            placeholder="Enter pickup location">
+                    </div>
+
+                    <div class="pickup-form-group">
+                        <label for="destination">Destination</label>
+                        <input
+                            type="text"
+                            id="destination"
+                            maxlength="200"
+                            placeholder="Enter destination">
+                    </div>
+
+                    <div class="pickup-form-group">
+                        <label for="serviceTime">Journey Date & Time</label>
+                        <input type="datetime-local" id="serviceTime">
+                    </div>
+
+                    <div class="pickup-form-group">
+                        <label for="driverSelect">Assign Available Driver</label>
+                        <select id="driverSelect">
+                            <option value="">Select Driver</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="pickup-form-actions">
+                    <button type="button"
+                            id="assignJourneyButton"
+                            class="primary-button">
+                        Assign Journey
+                    </button>
+                </div>
+
+                <p id="formMessage"
+                   class="pickup-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </section>
+
+
+            <!-- JOURNEY RECORDS -->
+
+            <section class="journey-list-section">
+
+                <div class="journey-list-heading">
+
+                    <div>
+                        <h2>Journey Records</h2>
+                        <p>View and manage all pickup and drop journeys.</p>
+                    </div>
+
+                    <div class="journey-list-actions">
+                        <span id="journeyCount" class="journey-count">
+                            0 journeys
+                        </span>
+
+                        <button type="button"
+                                id="refreshButton"
+                                class="secondary-button">
+                            Refresh Records
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+
+                <div class="journey-filter-panel">
+
+                    <div class="journey-filter-group">
+                        <label for="searchJourney">Search Journeys</label>
+                        <input
+                            type="text"
+                            id="searchJourney"
+                            placeholder="ID, customer, phone or driver">
+                    </div>
+
+                    <div class="journey-filter-group">
+                        <label for="statusFilter">Journey Status</label>
+                        <select id="statusFilter">
+                            <option value="ALL">All Statuses</option>
+                            <option value="ASSIGNED">Assigned</option>
+                            <option value="IN_PROGRESS">In Progress</option>
+                            <option value="COMPLETED">Completed</option>
+                            <option value="CANCELLED">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="journey-filter-group">
+                        <label for="serviceTypeFilter">Service Type</label>
+                        <select id="serviceTypeFilter">
+                            <option value="ALL">All Services</option>
+                            <option value="PICKUP">Pickup</option>
+                            <option value="DROP">Drop</option>
+                        </select>
+                    </div>
+
+                    <div class="journey-filter-action">
+                        <button type="button"
+                                id="resetJourneyFilters"
+                                class="secondary-button">
+                            Reset Filters
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <p id="journeyMessage"
+                   class="journey-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+
+                <!-- JOURNEY TABLE -->
+
+                <div class="journey-table-container">
+
+                    <table class="journey-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer / Guest</th>
+                                <th>Phone</th>
+                                <th>Driver</th>
+                                <th>Service</th>
+                                <th>Pickup Location</th>
+                                <th>Destination</th>
+                                <th>Journey Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="journeysTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="/nav.js"></script>
+    <script src="/topbar.js"></script>
+    <script src="/pickup-drop.js"></script>
+
+</body>
+</html>

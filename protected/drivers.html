@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Management</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <div id="navigation"></div>
+
+    <main class="main-content">
+
+        <div id="topbar"></div>
+
+        <section class="page-content drivers-page">
+
+            <div class="drivers-page-heading">
+                <div>
+                    <h2>Driver Management</h2>
+                    <p>Manage driver information and monitor driver availability.</p>
+                </div>
+
+                <button id="addDriverButton" class="primary-button" style="display:none;">
+                    + Add Driver
+                </button>
+            </div>
+
+            <!-- Add Driver Form -->
+            <section id="addDriverForm" class="driver-form-panel" style="display:none;">
+
+                <div class="driver-form-heading">
+                    <h3>Add New Driver</h3>
+                    <p>Enter the driver's personal and vehicle details.</p>
+                </div>
+
+                <div class="driver-form-grid">
+
+                    <div class="driver-form-group">
+                        <label for="driverName">Name *</label>
+                        <input type="text" id="driverName" maxlength="100"
+                               placeholder="Enter driver name">
+                    </div>
+
+                    <div class="driver-form-group">
+                        <label for="driverAge">Age *</label>
+                        <input type="number" id="driverAge" min="18" max="100"
+                               placeholder="Enter age">
+                    </div>
+
+                    <div class="driver-form-group">
+                        <label for="driverGender">Gender *</label>
+                        <select id="driverGender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="driver-form-group">
+                        <label for="driverCompany">Company *</label>
+                        <input type="text" id="driverCompany" maxlength="100"
+                               placeholder="Enter company name">
+                    </div>
+
+                    <div class="driver-form-group">
+                        <label for="driverBrand">Vehicle Brand *</label>
+                        <input type="text" id="driverBrand" maxlength="100"
+                               placeholder="Enter vehicle brand">
+                    </div>
+
+                    <div class="driver-form-group">
+                        <label for="driverLocation">Location</label>
+                        <input type="text" id="driverLocation" maxlength="150"
+                               placeholder="Enter location">
+                    </div>
+
+                </div>
+
+                <div class="driver-form-actions">
+                    <button id="saveDriverButton" class="primary-button">
+                        Save Driver
+                    </button>
+
+                    <button id="cancelDriverButton" class="secondary-button">
+                        Cancel
+                    </button>
+                </div>
+
+                <p id="addDriverMessage" class="driver-form-message" aria-live="polite"></p>
+
+            </section>
+
+            <!-- Driver List -->
+            <section class="drivers-list-section">
+
+                <div class="drivers-list-heading">
+                    <div>
+                        <h3>Driver List</h3>
+                        <p>View and manage registered drivers.</p>
+                    </div>
+
+                    <span id="driverCount" class="driver-count">0 Drivers</span>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="drivers-filter-panel">
+
+                    <div class="driver-filter-group">
+                        <label for="searchDriver">Search Driver</label>
+                        <input
+                            type="text"
+                            id="searchDriver"
+                            placeholder="Search name, company or brand">
+                    </div>
+
+                    <div class="driver-filter-group">
+                        <label for="availabilityFilter">Availability</label>
+                        <select id="availabilityFilter">
+                            <option value="ALL">All Availability</option>
+                            <option value="AVAILABLE">Available</option>
+                            <option value="BUSY">Busy</option>
+                        </select>
+                    </div>
+
+                    <div class="driver-filter-group">
+                        <label for="statusFilter">Driver Status</label>
+                        <select id="statusFilter">
+                            <option value="ALL">All Status</option>
+                            <option value="1">Active</option>
+                            <option value="0">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="driver-filter-action">
+                        <button id="resetFilters" class="secondary-button">
+                            Reset Filters
+                        </button>
+                    </div>
+
+                </div>
+
+                <p id="message" class="drivers-message" aria-live="polite"></p>
+
+                <div class="drivers-table-container">
+
+                    <table class="drivers-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Company</th>
+                                <th>Vehicle Brand</th>
+                                <th>Availability</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th id="actionsHeader" style="display:none;">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="driversTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Modify Driver Form -->
+            <section id="modifyDriverForm" class="driver-form-panel" style="display:none;">
+
+                <div class="driver-form-heading">
+                    <h3>Modify Driver</h3>
+                    <p>Update the selected driver's information.</p>
+                </div>
+
+                <input type="hidden" id="modifyDriverId">
+
+                <div class="driver-form-grid">
+
+                    <div class="driver-form-group">
+                        <label for="modifyDriverName">Name *</label>
+                        <input type="text" id="modifyDriverName" maxlength="100">
+                    </div>
+
+                    <div class="driver-form-group">
+                        <label for="modifyDriverAge">Age *</label>
+                        <input type="number" id="modifyDriverAge" min="18" max="100">
+                    </div>
+
+                    <div class="driver-form-group">
+                        <label for="modifyDriverGender">Gender *</label>
+                        <select id="modifyDriverGender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="driver-form-group">
+                        <label for="modifyDriverCompany">Company *</label>
+                        <input type="text" id="modifyDriverCompany" maxlength="100">
+                    </div>
+
+                    <div class="driver-form-group">
+                        <label for="modifyDriverBrand">Vehicle Brand *</label>
+                        <input type="text" id="modifyDriverBrand" maxlength="100">
+                    </div>
+
+                    <div class="driver-form-group">
+                        <label for="modifyDriverLocation">Location</label>
+                        <input type="text" id="modifyDriverLocation" maxlength="150">
+                    </div>
+
+                </div>
+
+                <div class="driver-form-actions">
+
+                    <button id="saveModifyDriverButton" class="primary-button">
+                        Update Driver
+                    </button>
+
+                    <button id="deleteDriverButton" class="danger-button">
+                        Delete Driver
+                    </button>
+
+                    <button id="cancelModifyDriverButton" class="secondary-button">
+                        Cancel
+                    </button>
+
+                </div>
+
+                <p id="modifyDriverMessage" class="driver-form-message" aria-live="polite"></p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="/nav.js"></script>
+    <script src="/topbar.js"></script>
+    <script src="/drivers.js"></script>
+
+</body>
+</html>

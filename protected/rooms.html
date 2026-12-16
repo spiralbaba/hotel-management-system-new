@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms - Hotel Management System</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <h1>Aapka apna Hotel</h1>
+
+    <div id="navigation"></div>
+
+    <main class="main-content">
+
+        <div id="topbar"></div>
+
+        <section class="page-content rooms-page">
+
+            <div class="rooms-page-heading">
+                <div>
+                    <h2>Rooms Management</h2>
+                    <p>View room availability, manage room details and update cleaning status.</p>
+                </div>
+
+                <button id="addRoomButton" class="primary-button" style="display: none;">
+                    + Add Room
+                </button>
+            </div>
+
+            <!-- Room Filters -->
+
+            <section class="rooms-filter-panel">
+
+                <div class="room-filter-group">
+                    <label for="searchRoom">Room Number</label>
+                    <input
+                        type="search"
+                        id="searchRoom"
+                        inputmode="numeric"
+                        placeholder="Enter room number"
+                    >
+                </div>
+
+                <div class="room-filter-group">
+                    <label for="availabilityFilter">Availability</label>
+                    <select id="availabilityFilter">
+                        <option value="ALL">All Availability</option>
+                        <option value="AVAILABLE">Available</option>
+                        <option value="OCCUPIED">Occupied</option>
+                    </select>
+                </div>
+
+                <div class="room-filter-group">
+                    <label for="cleaningFilter">Cleaning Status</label>
+                    <select id="cleaningFilter">
+                        <option value="ALL">All Cleaning Status</option>
+                        <option value="CLEAN">Clean</option>
+                        <option value="DIRTY">Dirty</option>
+                    </select>
+                </div>
+
+                <div class="room-filter-group">
+                    <label for="bedTypeFilter">Bed Type</label>
+                    <select id="bedTypeFilter">
+                        <option value="ALL">All Bed Types</option>
+                        <option value="SINGLE">Single</option>
+                        <option value="DOUBLE">Double</option>
+                    </select>
+                </div>
+
+                <div class="room-filter-action">
+                    <button id="resetFilters" class="secondary-button">
+                        Reset Filters
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Add Room Form -->
+
+            <section id="addRoomForm" class="room-form-panel" style="display: none;">
+
+                <div class="room-form-heading">
+                    <h3>Add New Room</h3>
+                </div>
+
+                <div class="room-form-grid">
+
+                    <div class="room-form-group">
+                        <label for="roomNumber">Room Number</label>
+                        <input
+                            type="number"
+                            id="roomNumber"
+                            min="1"
+                            step="1"
+                            placeholder="Enter room number"
+                        >
+                    </div>
+
+                    <div class="room-form-group">
+                        <label for="roomPrice">Price per Day (₹)</label>
+                        <input
+                            type="number"
+                            id="roomPrice"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter room price"
+                        >
+                    </div>
+
+                    <div class="room-form-group">
+                        <label for="bedType">Bed Type</label>
+                        <select id="bedType">
+                            <option value="SINGLE">Single</option>
+                            <option value="DOUBLE">Double</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="room-form-actions">
+                    <button id="saveRoomButton">Save Room</button>
+                    <button id="cancelRoomButton" class="secondary-button">Cancel</button>
+                </div>
+
+                <p id="addRoomMessage" class="room-form-message" aria-live="polite"></p>
+
+            </section>
+
+            <!-- Modify Room Form -->
+
+            <section id="modifyRoomForm" class="room-form-panel" style="display: none;">
+
+                <div class="room-form-heading">
+                    <h3>Modify Room</h3>
+                </div>
+
+                <input type="hidden" id="modifyRoomId">
+
+                <div class="room-form-grid">
+
+                    <div class="room-form-group">
+                        <label for="modifyRoomNumber">Room Number</label>
+                        <input
+                            type="number"
+                            id="modifyRoomNumber"
+                            min="1"
+                            step="1"
+                        >
+                    </div>
+
+                    <div class="room-form-group">
+                        <label for="modifyRoomPrice">Price per Day (₹)</label>
+                        <input
+                            type="number"
+                            id="modifyRoomPrice"
+                            min="0.01"
+                            step="0.01"
+                        >
+                    </div>
+
+                    <div class="room-form-group">
+                        <label for="modifyBedType">Bed Type</label>
+                        <select id="modifyBedType">
+                            <option value="SINGLE">Single</option>
+                            <option value="DOUBLE">Double</option>
+                        </select>
+                    </div>
+
+                    <div class="room-form-group">
+                        <label for="modifyCleaningStatus">Cleaning Status</label>
+                        <select id="modifyCleaningStatus">
+                            <option value="CLEAN">Clean</option>
+                            <option value="DIRTY">Dirty</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="room-form-actions">
+                    <button id="saveModifyRoomButton">Save Changes</button>
+                    <button id="deleteRoomButton" class="danger-button">Delete Room</button>
+                    <button id="cancelModifyRoomButton" class="secondary-button">Cancel</button>
+                </div>
+
+                <p id="modifyRoomMessage" class="room-form-message" aria-live="polite"></p>
+
+            </section>
+
+            <!-- Rooms Table -->
+
+            <section class="rooms-table-section">
+
+                <div class="rooms-table-heading">
+                    <h3>All Rooms</h3>
+                    <span id="roomCount" class="room-count"></span>
+                </div>
+
+                <div class="table-container rooms-table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Room Number</th>
+                                <th>Availability</th>
+                                <th>Cleaning Status</th>
+                                <th>Price per Day</th>
+                                <th>Bed Type</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="roomsTableBody"></tbody>
+                    </table>
+
+                </div>
+
+                <p id="message" class="rooms-message" aria-live="polite"></p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="/nav.js"></script>
+    <script src="/topbar.js"></script>
+    <script src="/rooms.js"></script>
+
+</body>
+</html>

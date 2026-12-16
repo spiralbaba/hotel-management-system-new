@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System - Home</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <h1>Aapka apna Hotel</h1>
+
+    <div id="navigation"></div>
+
+    <main class="main-content">
+
+        <div id="topbar"></div>
+
+        <section class="page-content">
+
+            <div class="welcome-section">
+                <h2>Welcome to HotelOps!</h2>
+                <p>Here's an overview of your hotel's operations.</p>
+            </div>
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <div class="card-icon">▣</div>
+                    <div class="card-details">
+                        <p>Total Rooms</p>
+                        <h3 id="totalRooms">--</h3>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">♙</div>
+                    <div class="card-details">
+                        <p>Checked-in Customers</p>
+                        <h3 id="totalCustomers">--</h3>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">⌂</div>
+                    <div class="card-details">
+                        <p>Available Rooms</p>
+                        <h3 id="availableRooms">--</h3>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">⇄</div>
+                    <div class="card-details">
+                        <p>Active Journeys</p>
+                        <h3 id="activeJourneys">--</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Recent Pickup / Drop Activity</h2>
+                </div>
+
+                <div class="dashboard-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Driver</th>
+                                <th>Service</th>
+                                <th>Scheduled Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentJourneys">
+                            <tr>
+                                <td colspan="5">Loading recent activity...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Room Status Overview</h2>
+                </div>
+
+                <div class="room-status-overview">
+
+                    <div class="room-status-item">
+                        <p>Occupied Rooms</p>
+                        <h3 id="occupiedRooms">--</h3>
+                    </div>
+
+                    <div class="room-status-item">
+                        <p>Available & Clean</p>
+                        <h3 id="cleanRooms">--</h3>
+                    </div>
+
+                    <div class="room-status-item">
+                        <p>Rooms Requiring Cleaning</p>
+                        <h3 id="dirtyRooms">--</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="dashboard-section" id="employeeOverviewSection">
+
+                <div class="section-heading">
+                    <h2>Employee Overview</h2>
+                </div>
+
+                <div class="employee-overview">
+
+                    <div class="employee-overview-item">
+                        <p>Total Employees</p>
+                        <h3 id="totalEmployees">--</h3>
+                    </div>
+
+                    <div class="employee-overview-item">
+                        <p>Active Drivers</p>
+                        <h3 id="activeDrivers">--</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Quick Actions</h2>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a href="/customers" class="quick-action">
+                        <span>＋</span>
+                        <p>Manage Customers</p>
+                    </a>
+
+                    <a href="/rooms" class="quick-action">
+                        <span>▦</span>
+                        <p>Manage Rooms</p>
+                    </a>
+
+                    <a href="/pickup-drop" class="quick-action">
+                        <span>⇄</span>
+                        <p>Pickup / Drop</p>
+                    </a>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+    
+    <script src="/nav.js"></script>
+    <script src="/topbar.js"></script>
+    <script src="/dashboard.js"></script>
+</body>
+</html>

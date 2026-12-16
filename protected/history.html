@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer History - Hotel Management System</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <h1>Aapka apna Hotel</h1>
+
+    <div id="navigation"></div>
+
+    <main class="main-content">
+
+        <div id="topbar"></div>
+
+        <section class="page-content history-page">
+
+            <div class="history-page-heading">
+                <div>
+                    <h2>Customer History</h2>
+                    <p>View previous customer stays, billing and refund records.</p>
+                </div>
+            </div>
+
+            <section class="history-filter-panel">
+
+                <div class="history-filter-heading">
+                    <h3>Search and Filters</h3>
+                </div>
+
+                <div class="history-filter-grid">
+
+                    <div class="history-filter-group">
+                        <label for="historySearch">Search Customer</label>
+                        <input
+                            type="text"
+                            id="historySearch"
+                            placeholder="Name, document or room number"
+                        >
+                    </div>
+
+                    <div class="history-filter-group">
+                        <label for="historyFrom">Checkout From</label>
+                        <input type="date" id="historyFrom">
+                    </div>
+
+                    <div class="history-filter-group">
+                        <label for="historyTo">Checkout To</label>
+                        <input type="date" id="historyTo">
+                    </div>
+
+                </div>
+
+                <div class="history-filter-actions">
+                    <button type="button" id="searchHistoryButton">
+                        Search
+                    </button>
+
+                    <button type="button" id="resetHistoryButton" class="secondary-button">
+                        Reset Filters
+                    </button>
+                </div>
+
+            </section>
+
+            <div id="historyMessage" class="history-message" role="status"></div>
+
+            <section class="history-table-section">
+
+                <div class="history-table-heading">
+                    <h3>Previous Stays</h3>
+                </div>
+
+                <div class="history-table-container">
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Document</th>
+                                <th>Room</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Room Price</th>
+                                <th>Days</th>
+                                <th>Total Bill</th>
+                                <th>Amount Received</th>
+                                <th>Refund Amount</th>
+                                <th>Settled Amount</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <div id="pagination" class="history-pagination">
+
+                <button type="button" id="previousPageButton" class="secondary-button">
+                    Previous
+                </button>
+
+                <span id="pageInfo">Page 0 of 0</span>
+
+                <button type="button" id="nextPageButton" class="secondary-button">
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/nav.js"></script>
+    <script src="/topbar.js"></script>
+    <script src="/history.js"></script>
+
+</body>
+</html>

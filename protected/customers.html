@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers - Hotel Management System</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <h1>Aapka apna Hotel</h1>
+
+    <div id="navigation"></div>
+
+    <main class="main-content">
+
+        <div id="topbar"></div>
+
+        <section class="page-content">
+
+            <h2>Customer Check-in</h2>
+
+            <div id="checkInForm" class="check-in-form">
+
+                <div class="form-group">
+                    <label for="documentType">Document Type:</label>
+                    <select id="documentType">
+                        <option value="">Select Document Type</option>
+                        <option value="Aadhar">Aadhar</option>
+                        <option value="Passport">Passport</option>
+                        <option value="Driving License">Driving License</option>
+                        <option value="Voter ID">Voter ID</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="documentNumber">Document Number:</label>
+                    <input type="text" id="documentNumber"
+                        placeholder="Enter document number">
+                </div>
+
+                <div class="form-group">
+                    <label for="customerName">Name:</label>
+                    <input type="text" id="customerName"
+                        placeholder="Enter customer name">
+                </div>
+
+                <div class="form-group">
+                    <label for="customerAge">Age:</label>
+                    <input type="number" id="customerAge"
+                        min="1" step="1" placeholder="Enter customer age">
+                </div>
+
+                <div class="form-group">
+                    <label for="customerGender">Gender:</label>
+                    <select id="customerGender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerCountry">Country:</label>
+                    <input type="text" id="customerCountry"
+                        placeholder="Enter country name">
+                </div>
+
+                <div class="form-group">
+                    <label for="customerRoom">Room:</label>
+                    <select id="customerRoom">
+                        <option value="">Select Room</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerDeposit">Deposit:</label>
+                    <input type="number" id="customerDeposit"
+                        min="0" step="0.01" value="0"
+                        placeholder="Enter deposit amount">
+                </div>
+
+                <div class="form-actions">
+                    <button id="checkInButton">Check In</button>
+                    <p id="checkInMessage"></p>
+                </div>
+
+            </div>
+
+            <div class="customer-section-header">
+                <h2>Current Customers</h2>
+
+                <input
+                    type="search"
+                    id="customerSearch"
+                    placeholder="Search by name, document or room..."
+                    aria-label="Search current customers"
+                >
+            </div>
+
+            <p id="message"></p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Document Type</th>
+                            <th>Document Number</th>
+                            <th>Gender</th>
+                            <th>Country</th>
+                            <th>Room Number</th>
+                            <th>Check-in Time</th>
+                            <th>Amount Paid</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customersTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/nav.js"></script>
+    <script src="/topbar.js"></script>
+    <script src="/customers.js"></script>
+
+</body>
+</html>

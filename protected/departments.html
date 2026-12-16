@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Management</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <div id="navigation"></div>
+
+    <main class="main-content">
+
+        <div id="topbar"></div>
+
+        <section class="page-content departments-page">
+
+            <!-- PAGE HEADING -->
+
+            <div class="departments-page-heading">
+                <div>
+                    <h2>Department Management</h2>
+                    <p>Manage hotel departments and their allocated budgets.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="addDepartmentButton"
+                    class="primary-button"
+                >
+                    + Add Department
+                </button>
+            </div>
+
+            <p id="pageMessage" class="department-page-message" aria-live="polite"></p>
+
+
+            <!-- ADD DEPARTMENT FORM -->
+
+            <section
+                id="addDepartmentForm"
+                class="department-form-panel"
+                hidden
+            >
+
+                <div class="department-form-heading">
+                    <h3>Add New Department</h3>
+                    <p>Enter the department details below.</p>
+                </div>
+
+                <form id="departmentForm">
+
+                    <div class="department-form-grid">
+
+                        <div class="department-form-group">
+                            <label for="departmentName">
+                                Department Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="departmentName"
+                                maxlength="100"
+                                placeholder="Enter department name"
+                                required
+                            >
+                        </div>
+
+                        <div class="department-form-group">
+                            <label for="departmentBudget">
+                                Department Budget
+                            </label>
+
+                            <input
+                                type="number"
+                                id="departmentBudget"
+                                min="0"
+                                max="9999999999.99"
+                                step="0.01"
+                                placeholder="Enter budget"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="department-form-actions">
+                        <button type="submit" class="primary-button">
+                            Save Department
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelAddDepartment"
+                            class="secondary-button"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+
+                    <p
+                        id="addDepartmentMessage"
+                        class="department-form-message"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- DEPARTMENT LIST -->
+
+            <section class="department-list-section">
+
+                <div class="department-list-heading">
+                    <div>
+                        <h3>Department List</h3>
+                        <p>View and manage all registered departments.</p>
+                    </div>
+
+                    <span id="departmentCount" class="department-count">
+                        0 Departments
+                    </span>
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="department-filter-panel">
+
+                    <div class="department-filter-group">
+                        <label for="departmentSearch">
+                            Search Department
+                        </label>
+
+                        <input
+                            type="text"
+                            id="departmentSearch"
+                            placeholder="Search by department name"
+                        >
+                    </div>
+
+                    <div class="department-filter-action">
+                        <button
+                            type="button"
+                            id="resetDepartmentSearch"
+                            class="secondary-button"
+                        >
+                            Reset Search
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="department-table-container">
+
+                    <table class="department-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Department Name</th>
+                                <th>Allocated Budget</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="departmentsTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p
+                    id="departmentListMessage"
+                    class="department-list-message"
+                    aria-live="polite"
+                ></p>
+
+            </section>
+
+
+            <!-- EDIT DEPARTMENT FORM -->
+
+            <section
+                id="editDepartmentForm"
+                class="department-form-panel"
+                hidden
+            >
+
+                <div class="department-form-heading">
+                    <h3>Edit Department</h3>
+                    <p>Update the department details below.</p>
+                </div>
+
+                <form id="updateDepartmentForm">
+
+                    <input type="hidden" id="editDepartmentId">
+
+                    <div class="department-form-grid">
+
+                        <div class="department-form-group">
+                            <label for="editDepartmentName">
+                                Department Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="editDepartmentName"
+                                maxlength="100"
+                                placeholder="Enter department name"
+                                required
+                            >
+                        </div>
+
+                        <div class="department-form-group">
+                            <label for="editDepartmentBudget">
+                                Department Budget
+                            </label>
+
+                            <input
+                                type="number"
+                                id="editDepartmentBudget"
+                                min="0"
+                                max="9999999999.99"
+                                step="0.01"
+                                placeholder="Enter budget"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="department-form-actions">
+
+                        <button type="submit" class="primary-button">
+                            Update Department
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelEditDepartment"
+                            class="secondary-button"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <p
+                        id="editDepartmentMessage"
+                        class="department-form-message"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="/nav.js"></script>
+    <script src="/topbar.js"></script>
+    <script src="/departments.js"></script>
+
+</body>
+</html>
