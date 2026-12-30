@@ -196,13 +196,29 @@ Update the database credentials according to your local MySQL configuration.
 
 ### 5. Configure the Database
 
-Create the MySQL database:
+The database schema is provided in the repository under:
+
+`database/schema.sql`
+
+Follow these steps to configure the database:
+
+1. Open MySQL Workbench and connect to your local MySQL Server.
+2. Create the database:
 
 ```sql
 CREATE DATABASE hotel_management_system;
 ```
 
-Import the required database tables and schema before starting the application.
+3. Select the newly created database.
+4. Navigate to **Server → Data Import**.
+5. Select **Import from Self-Contained File**.
+6. Browse and select `database/schema.sql` from the cloned repository.
+7. Under Default Target Schema, select `hotel_management_system`.
+8. Click **Start Import**.
+
+Once the import is complete, the required database tables and relationships will be available.
+
+**Note:** The repository provides the database structure only. No actual customer, employee, or transaction records are included.
 
 ### 6. Start the Application
 
